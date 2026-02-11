@@ -1,0 +1,174 @@
+:root {
+    --bg-color: #08080a; 
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --text-main: #f0f0f0;
+    --accent: #d4af37; 
+    --accent-glow: rgba(212, 175, 55, 0.4);
+    --serif: 'Playfair Display', serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at top right, #1a1a2e, transparent); /* Halo de couleur discret */
+    color: var(--text-main);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 20px;
+    text-align: center;
+    background: rgba(4, 0, 22, 0.884); 
+    backdrop-filter: blur(4px); 
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+    transition: all 0.3s ease;
+}
+
+.filter-bar {
+    margin-top: 15px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.filter-bar button {
+    background: #151515;
+    border: 1px solid #333;
+    border-radius: 4px; 
+    color: var(--text-main);
+    padding: 6px 12px;
+    font-size: 0.7rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.filter-bar button:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.h1 {
+    font-family: var(--serif);
+    font-size: 2rem;
+    letter-spacing: 6px;
+    margin: 0 0 20px 0;
+    background: linear-gradient(to right, #fff, var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.search-box {
+    display: flex;
+    max-width: 600px;
+    margin: 0 auto;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px; 
+    padding: 5px;
+    transition: box-shadow 0.3s ease;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 12px 25px;
+    font-size: 1rem;
+    outline: none;
+}
+
+button#searchBtn {
+    background: var(--accent);
+    border-radius: 50px;
+    color: black;
+    padding: 0 30px;
+    transition: transform 0.2s ease;
+}
+
+button#searchBtn:hover {
+    transform: scale(1.05);
+}
+
+.filter-bar {
+    margin-top: 25px;
+    gap: 15px;
+}
+
+.filter-bar button {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    color: var(--text-main);
+    padding: 8px 18px;
+    font-size: 0.75rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.filter-bar button:hover {
+    background: var(--accent);
+    color: black;
+    border-color: var(--accent);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding: 50px 40px;
+}
+
+.card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: rgba(212, 175, 55, 0.5);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.card img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    filter: brightness(0.8);
+    transition: filter 0.5s ease;
+}
+
+.card:hover img {
+    filter: brightness(1.1);
+}
+
+.card-info {
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.card-info h3 {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    margin: 5px 0;
+    font-weight: 400;
+}
+
+footer {
+    text-align: center;
+    padding: 2px;
+    color: #9b9b9bce;
+    font-size: 0.8rem;
+}

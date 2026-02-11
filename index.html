@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Met Archive | Explorateur d'Art Universel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>The arts Archive</h1>
+        
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Rechercher un trésor (ex: Samurai, Gold, Egypt)...">
+            <button id="searchBtn">Explorer</button>
+        </div>
+
+        <nav class="filter-bar">
+            <button onclick="loadGallery('Sculpture')">Sculpture</button>
+            <button onclick="loadGallery('Arms and Armor')">Armures</button>
+            <button onclick="loadGallery('Jewelry')">Bijoux</button>
+            <button onclick="loadGallery('Musical Instruments')">Musique</button>
+            <button onclick="loadGallery('Ceramics')">Céramique</button>
+            <button onclick="loadGallery('Textiles')">Textiles</button>
+             <button onclick="loadGallery('draw')">draw</button>
+        </nav>
+    </header>
+
+    <main id="artGallery" class="gallery">
+        <div class="loader-container">
+            <div class="custom-loader"></div>
+            <p style="color:var(--accent); font-size:0.8rem; letter-spacing:2px">OUVERTURE DES ARCHIVES...</p>
+        </div>
+    </main>
+
+    <footer>by toma</footer>
+    <footer>source: www.metmuseum.org</footer>
+
+     <script src="script.js"></script>
+
+</body>
+</html>
